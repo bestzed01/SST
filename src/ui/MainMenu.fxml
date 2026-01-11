@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.media.MediaView?>
+<?import javafx.scene.text.Font?>
+
+<StackPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.MainMenu">
+
+    <!-- BACKGROUND VIDEO -->
+    <MediaView fx:id="backgroundVideo" preserveRatio="false" StackPane.alignment="CENTER">
+        <!-- No fitWidth/fitHeight here, we bind them in controller -->
+    </MediaView>
+
+    <!-- UI BUTTON PANEL -->
+    <VBox alignment="TOP_CENTER" maxWidth="400" spacing="15" style="-fx-background-color: rgba(0,0,0,0.35);                  -fx-padding: 20px;                  -fx-background-radius: 15;">
+        <children>
+
+            <Label text="SST Command Center" textFill="white">
+                <font>
+                    <Font size="36" />
+                </font>
+            </Label>
+
+            <Button fx:id="aibutton" onAction="#onAI" prefHeight="50" prefWidth="320" text="AI Command Interface" />
+
+            <Button fx:id="openStreamsButton" onAction="#onOpenStreams" prefHeight="50" prefWidth="320" text="Open Satellite Streams" />
+
+            <Button fx:id="calculator" onAction="#onCalculator" prefHeight="50" prefWidth="320" text="Calculate distance" />
+
+            <Button fx:id="MissionLogsButton" onAction="#onMissionLogs" prefHeight="50" prefWidth="320" text="Mission Logs" />
+
+            <Button fx:id="weatherButton" onAction="#onWeather" prefHeight="50" prefWidth="320" text="Space Weather" />
+
+            <Button prefHeight="50" prefWidth="320" text="Settings" />
+
+            <Button fx:id="exitButton" onAction="#onExit" prefHeight="50" prefWidth="320" text="Exit" />
+
+        </children>
+    </VBox>
+
+</StackPane>

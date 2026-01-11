@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ui.WeatherController"
+            prefWidth="900"
+            prefHeight="600"
+            style="-fx-background-color: #0b0c10;">
+
+    <!-- Futuristic frame -->
+    <Rectangle width="880" height="580"
+               layoutX="10" layoutY="10"
+               arcWidth="25" arcHeight="25"
+               stroke="#00faff" strokeWidth="2"
+               fill="transparent" opacity="0.4"/>
+
+    <!-- Title -->
+    <Label text="🌌 3D Cosmic Matrix Visualizer"
+           layoutX="30" layoutY="30"
+           style="-fx-text-fill: #00faff;
+                  -fx-font-size: 28;
+                  -fx-font-weight: bold;
+                  -fx-effect: dropshadow(gaussian, #00faff, 4, 0.5, 0, 0);"/>
+
+    <!-- Left Pane: NASA / Space Data -->
+    <VBox fx:id="nasaDataPanel"
+          layoutX="20" layoutY="70"
+          prefWidth="380" prefHeight="450"
+          spacing="10"
+          style="-fx-background-color: #111418;
+                 -fx-border-color: #00faff;
+                 -fx-border-width: 2;
+                 -fx-effect: innershadow(gaussian, #00faff, 6, 0.5, 0, 0);">
+        <!-- Dynamic labels for NASA data will be added here -->
+    </VBox>
+
+    <!-- Right Pane: 3D Cube Matrix Visualizer -->
+    <StackPane fx:id="visualizationContainer"
+               layoutX="420" layoutY="70"
+               prefWidth="460" prefHeight="460"
+               style="-fx-border-color: #00faff;
+                      -fx-border-width: 2;
+                      -fx-background-color: #0f1117;
+                      -fx-effect: innershadow(gaussian, #00faff, 10, 0.5, 0, 0);">
+        <!-- 3D SubScene will render here -->
+    </StackPane>
+
+    <!-- Back Button -->
+    <Button fx:id="backButton"
+            text="⏪ Back"
+            layoutX="30" layoutY="540"
+            prefWidth="120" prefHeight="40"
+            style="-fx-background-color: #00faff;
+                   -fx-text-fill: #0b0c10;
+                   -fx-font-size: 16;
+                   -fx-font-weight: bold;
+                   -fx-background-radius: 15;"/>
+
+    <!-- Cosmic particles / space dust overlay -->
+    <StackPane fx:id="particlePane"
+               layoutX="20" layoutY="70"
+               prefWidth="380" prefHeight="450"
+               style="-fx-background-color: transparent;"/>
+</AnchorPane>

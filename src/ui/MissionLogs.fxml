@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/25" fx:controller="ui.MissionLogsController">
+
+    <!-- TOP TITLE BAR -->
+    <top>
+        <HBox spacing="10" style="-fx-background-color: #0A0F24;">
+            <Label style="-fx-font-size: 22px; -fx-text-fill: white; -fx-font-weight: bold;" text="Mission Logs" />
+            <Pane HBox.hgrow="ALWAYS" />
+            <Button fx:id="backButton" onAction="#onBack" prefHeight="26.0" prefWidth="58.0" style="-fx-background-color: #1F2A44; -fx-text-fill: white; -fx-background-radius: 5;" text="Back" />
+        </HBox>
+    </top>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <VBox spacing="20">
+
+            <!-- Table Title -->
+            <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Recorded Missions" />
+
+            <!-- Mission Logs Table -->
+            <TableView fx:id="logsTable" prefHeight="500">
+                <columns>
+                    <TableColumn fx:id="colId" prefWidth="80" text="ID" />
+                    <TableColumn fx:id="colTitle" prefWidth="200" text="Mission Title" />
+                    <TableColumn fx:id="colStatus" prefWidth="120" text="Status" />
+                    <TableColumn fx:id="colDate" prefWidth="150" text="Date" />
+                    <TableColumn fx:id="colDetails" prefWidth="300" text="Details" />
+                </columns>
+            </TableView>
+
+            <!-- Optional input fields for adding new missions -->
+            <VBox spacing="10">
+                <TextField fx:id="titleField" promptText="Mission Title" />
+                <TextField fx:id="dateField" promptText="Date" />
+                <TextArea fx:id="detailsField" promptText="Details" />
+                <Button onAction="#onAdd" text="Add Mission" />
+            </VBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>
